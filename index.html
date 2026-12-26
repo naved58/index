@@ -1,123 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Lubna, about yesterday</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
-    background-color: #f3f3f3;
-  }
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    grid-gap: 20px;
-  }
-  .image-container {
-    position: relative;
-    overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  .image-container img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    transition: transform 0.3s ease;
-    object-fit: cover; 
-  }
-  .image-container:hover img {
-    transform: scale(1.1);
-  }
-  .image-container .name-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: white;
-    padding: 5px;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .image-container:hover .name-overlay {
-    opacity: 1;
-  }
-  .title{
-    font-size: xx-large;
-    font-weight: bold;
-    padding-bottom: 50px;
-    text-align: center;
-    text-decoration: underline;
-    
-    }
-.title:hover{
-    text-shadow: 2px 2px #12202b;
-    opacity: 0.4;
-}
-</style>
-</head>
-<body>
-<div class="title">Choose Your Favourite Psychiatrist</div>
-<div class="container" id="image-container"></div>
-
+:root{--night:#14213d;--deep:#0c1630;--gold:#ffc65c;--rose:#e8607a;--snow:#f3f1fb;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--deep)}
+*{box-sizing:inherit}body{margin:0;background:linear-gradient(var(--deep),var(--night) 40%,var(--deep));color:var(--snow);font:17px/1.65 Karla,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none}
+section{max-width:34rem;margin:auto;padding:3.5rem 1.4rem;text-align:center}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;margin:0 0 1rem}
+h1{font-size:2.9rem}h2{font-size:2.1rem}
+button{font:700 1rem Karla,sans-serif;border:1px solid var(--gold);background:none;color:var(--snow);border-radius:2rem;padding:.7rem 1.2rem;cursor:pointer;margin:.3rem}
+button:focus-visible{outline:3px solid var(--rose)}button.on{background:var(--gold);color:var(--deep)}
+#seal{width:7rem;height:7rem;border-radius:50%;background:var(--rose);border:6px double #fff8;font:italic 3rem 'Cormorant Garamond',serif;margin:1.5rem}
+#rest{display:none}
+.m{display:block;width:100%;border-radius:.8rem;text-align:left;font-weight:400;min-height:5rem}
+.m.on{background:var(--rose);color:#190a12;border-color:var(--rose)}
+#tree{display:flex;flex-direction:column;align-items:center;margin:1rem 0}
+#tree button{width:2.6rem;height:2.6rem;border-radius:50%;padding:0;margin:.2rem;border-color:#fff5}
+#tree button.on{box-shadow:0 0 22px 7px #ffc65c99;border-color:var(--gold)}
+#msg{font:italic 1.5rem 'Cormorant Garamond',serif;min-height:3rem}
+@media(prefers-reduced-motion:reduce){canvas{display:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<section id="top">
+<h1>Lubna, I saved last night for you</h1>
+<p>We didn’t reach Cyber Hub. So I tried to bring a little of it here.</p>
+<button id="seal" aria-label="Open my letter">N</button>
+<p>Tap the seal</p>
+</section>
+<div id="rest">
+<section id="letter">
+<h2>I’m sorry</h2>
+<p>You came ready. You had a deadline at home and a whole evening in your heart. And I spent those hours with you arguing about small things.</p>
+<p>Time doesn’t wait to see who is right. By the time we were okay, it was night, and I watched you cry. Getting you home safe was the easy part. Knowing you went home hurt was not.</p>
+<p>In Japan there is an art called kintsugi: a broken bowl is mended with gold, and the crack is not hidden. I can’t unbreak yesterday. I want to mend it where you can see.</p>
+</section>
+<section>
+<h2>What I didn’t say yesterday</h2>
+<p>You looked so gorgeous. Even when you were very angry, maybe especially then, I couldn’t stop seeing how beautiful you were.</p>
+<p>The dress you wore, the watch looking so lovely on your hand, all of you. You had dressed for a night of lights, and you were the brightest thing in my whole day.</p>
+<p>I don’t have a photo of you from yesterday. I only have the one in my head, and I’m keeping it.</p>
+</section>
+<section>
+<h2>Yesterday, the way I wish it went</h2>
+<p>Tap each moment to rewrite it.</p>
+<div id="moments"></div>
+</section>
+<section>
+<h2>Light up Cyber Hub with me</h2>
+<p>Each light is something I want you to know.</p>
+<div id="tree"></div>
+<p id="msg" aria-live="polite">Start anywhere.</p>
+</section>
+<section>
+<h2>Our second Christmas</h2>
+<p>It doesn’t need to be the 25th. It needs us, on time. What shall we eat?</p>
+<div id="food"><button>Kebab</button><button>Biryani</button><button>KitKat first</button></div>
+<p>And what do you want from me?</p>
+<div id="want"><button>Start early</button><button>Pause the argument</button><button>Just hold my hand</button></div>
+<p id="plan" aria-live="polite"></p>
+</section>
+<section>
+<h2>Will you give us a redo?</h2>
+<button id="yes">Yes, one redo</button><button id="wait">I need a little time</button>
+<p id="ans" aria-live="polite"></p>
+<p>Always yours, Naved</p>
+</section>
+</div>
 <script>
-  var imageData = [
-    {"name": "Alfred Adler", "image": "https://www.verywellmind.com/thmb/Eyx80MV4uytA0j-qip9C4rK3eMs=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/GettyImages-2634499-15394a59b696466abefb4337a51935b9.jpg"},
-    {"name": "Alfred Binet", "image": "https://www.verywellmind.com/thmb/9w6cg4OPQAK_0h7HJTYu1CGPNIU=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/Alfred_Binet-58ff56db3df78ca1591ec6d0.jpg"},
-    {"name": "Erik Erikson","image": "https://www.verywellmind.com/thmb/o4j2bjwISkHp4_r1zdz8fUt0IjI=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/child-psychologist-erikson-576840280-59d3e63bc412440010edd644.jpg"},
-    {"name": "G. Stanley Hall","image": "https://www.verywellmind.com/thmb/NPQ2LrC-t6R16GLhgE14Wo0S9JE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/GettyImages-3274654-58da6c385f9b58468313e599.jpg"},
-    {"name": "Karen Horney","image": "https://www.verywellmind.com/thmb/ltjewcB_oAP6MEuTn0qLB33Yow4=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/G._Stanley_Hall-59037f335f9b5810dc1b7846.jpg"},
-    {"name": "William James","image": "https://www.verywellmind.com/thmb/n_V2EPRyfKgmoQ-J3C68Mp2FH8I=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/karenhorney-5a550f0a9e94270036481e3e.jpg"},
-    {"name": "Carl Jung","image": "https://www.verywellmind.com/thmb/RJMAhmxRMqpjPrgf74Crtvtz6vg=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/William_James_b1842c-590385d45f9b5810dc1bb44f.jpg"},
-    {"name": "Abraham Maslow","image": "https://www.verywellmind.com/thmb/X0Ahbif9eNY-HQzN1sociK6yuy8=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/GettyImages-503048771-569274d25f9b58eba48f77be.jpg"},
-    {"name": "Hugo Munsterberg","image": "https://www.verywellmind.com/thmb/20AR0YDQ5BuxVAwsTCYybVpVOzQ=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/abraham-harold-maslow--psychologist-517324528-59c14378845b340011247ba2.jpg"},
-    {"name": "Ivan Pavlov","image": "https://www.verywellmind.com/thmb/ggO2aYem08hUlN3SsmtbPx9tHkQ=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/binary-5711afb83df78c3fa21139cd.jpg"},
-    {"name": "Jean Piaget","image": "https://www.verywellmind.com/thmb/qAMvSKuz3sou3H1FMQJWJW4mGMo=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/pavlov-5b42e777c9e77c0037fb1a21.jpg"},
-    {"name": "Carl Rogers","image": "https://www.verywellmind.com/thmb/yaKZHd4t1Qr0Mgpw2b8pnMXxRow=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/JeanPiaget-56a792345f9b58b7d0ebc7dc.jpg"},
-    {"name": "B. F. Skinner","image": "https://www.verywellmind.com/thmb/uKfOjia6w9s7DMRDjDBI8fRcsx0=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/humanistic-psychologist-carl-ransom-rogers-515301772-583f04983df78c6f6a9d1091.jpg"},
-    {"name": "Wilhelm Wundt","image": "https://www.verywellmind.com/thmb/Lj7Xpus2goNxidnJJaoyX7RC-4c=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/bf-skinner-56a792c95f9b58b7d0ebd009.jpg"},
-    {"name": "Sigmund Freud","image": "https://www.verywellmind.com/thmb/zSD-udLH2BusOVAyoCrzkJc1ukM=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/wilhelm-wundt-515301540-57719aa45f9b585875f06e7b.jpg"},
-    {"name": "B-F-Skinner","image": "https://practicalpie.com/wp-content/uploads/2020/06/B-F-Skinner.jpg"},
-    {"name": "Ivan-Pavlov","image": "https://practicalpie.com/wp-content/uploads/2020/09/Ivan-Pavlov-1024x666.jpg"},
-    {"name": "John-B-Watson","image": "https://practicalpie.com/wp-content/uploads/2020/04/John-B-Watson.jpg"},
-    {"name": "Daniel-Kahneman","image": "https://practicalpie.com/wp-content/uploads/2020/06/Daniel-Kahneman.jpg"},
-    {"name": "Elizabeth-Loftus","image": "https://practicalpie.com/wp-content/uploads/2020/04/Elizabeth-Loftus.jpg"},
-    {"name": "Ulric-Neisser","image": "https://practicalpie.com/wp-content/uploads/2021/03/Ulric-Neisser.jpg"},
-    {"name": "George-Kelly","image": "https://practicalpie.com/wp-content/uploads/2021/03/George-Kelly.jpg"},
-    {"name": "Erik-Erikson","image": "https://practicalpie.com/wp-content/uploads/2020/04/Erik-Erikson.jpg"},
-    {"name": "Konrad-Lorenz","image": "https://practicalpie.com/wp-content/uploads/2020/07/30-Konrad-Lorenz.jpg"},
-    {"name": "Lev-Vigowski","image": "https://practicalpie.com/wp-content/uploads/2020/06/Lev-V%C3%AEgotski.jpg"},
-    {"name": "Urie-Bronfenbrenner","image": "https://practicalpie.com/wp-content/uploads/2021/03/08-Urie-Bronfenbrenner.jpg"},
-    
-  ];
-
-  function loadImages() {
-    var container = document.getElementById('image-container');
-    imageData.forEach(function(item) {
-      var imageContainer = document.createElement('div');
-      imageContainer.classList.add('image-container');
-      
-      var img = document.createElement('img');
-      img.src = item.image;
-      
-      var nameOverlay = document.createElement('div');
-      nameOverlay.classList.add('name-overlay');
-      nameOverlay.textContent = item.name;
-      
-      imageContainer.appendChild(img);
-      imageContainer.appendChild(nameOverlay);
-      container.appendChild(imageContainer);
-    });
-  }
-
-  loadImages();
+const $=s=>document.querySelector(s);
+$('#seal').onclick=()=>{$('#rest').style.display='block';$('#letter').scrollIntoView({behavior:'smooth'})};
+[['We met and started arguing over something small.','We met, and I said, “You look ready. Let’s go.”'],
+['We kept at it while the hours passed.','I said, “This can wait. Our evening can’t.”'],
+['It was night, and too late for Cyber Hub.','We stood under the lights, and you took too many photos.'],
+['You cried on the way to going home.','You reached home on time, still smiling.']].forEach(([a,b])=>{
+const e=document.createElement('button');e.className='m';e.textContent=a;
+e.onclick=()=>{e.textContent=e.classList.toggle('on')?b:a};$('#moments').append(e)});
+const notes=['Your tears mattered to me.','You were not asking for too much.','I noticed you came ready.','I like you more than being right.','Your time is precious to me.','Next time, we leave first and talk on the way, gently.','You make ordinary places feel like a festival.','I’m still learning how to love you well.','I’m on your side, even mid-argument.','I’m sorry, Lubna.'];
+let n=0;[1,2,3,4].forEach(r=>{const row=document.createElement('div');$('#tree').append(row);
+for(let i=0;i<r;i++){const b=document.createElement('button'),t=notes[n++];b.setAttribute('aria-label','Light '+n);
+b.onclick=()=>{b.classList.add('on');const all=document.querySelectorAll('#tree .on').length==10;$('#msg').textContent=all?t+' Every light is on. Merry Christmas, a day late.':t;if(all)burst=200};row.append(b)}});
+let food='',want='';
+['food','want'].forEach(id=>$('#'+id).onclick=e=>{if(e.target.tagName!='BUTTON')return;
+[...$('#'+id).children].forEach(x=>x.classList.toggle('on',x==e.target));
+id=='food'?food=e.target.textContent:want=e.target.textContent;
+if(food&&want)$('#plan').textContent='Our plan: '+food+', and “'+want.toLowerCase()+'”. Screenshot this and send it to me.'});
+let burst=0;
+$('#yes').onclick=()=>{burst=300;$('#ans').textContent='Thank you. You pick the day, and I’ll be ready before you are.'};
+$('#wait').onclick=()=>$('#ans').textContent='Take all the time you need. I’m still sorry, and I’m still here.';
+const c=$('#c'),x=c.getContext('2d'),P=[...Array(70)].map(()=>[Math.random(),Math.random(),1+Math.random()*2]);
+(function draw(){c.width=innerWidth;c.height=innerHeight;x.fillStyle='#fff9';
+P.forEach(p=>{p[1]=(p[1]+p[2]/2500)%1;x.beginPath();x.arc(p[0]*c.width,p[1]*c.height,p[2],0,7);x.fill()});
+if(burst>0){burst--;for(let i=0;i<14;i++){x.fillStyle=i%2?'#ffc65c':'#e8607a';x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,4,0,7);x.fill()}}
+requestAnimationFrame(draw)})();
 </script>
-
-</body>
-</html>
+</body></html>
